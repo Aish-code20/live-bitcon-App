@@ -1,0 +1,97 @@
+<html>
+<head>
+<title>BTC Price App by Aishwarya</title>
+
+<style>
+*{
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: auto;
+}
+
+body{
+    background-color: #e6e9f5;/* changed background */
+}
+
+h1{
+    font-size: 42px;
+    color: #1f2937;
+    margin-top: 30px;
+}
+
+.fc{
+    background: #ffffff;
+    width: 65%;                 /* container bigger */
+    padding: 40px;              /* more space inside */
+    border-radius: 22px;
+    box-shadow: 0px 8px 22px rgba(0,0,0,0.12);
+}
+
+input[type=radio]{
+    transform: scale(1.3);
+    margin: 25px;
+}
+
+label{
+    font-size: 28px;
+    color: #374151;
+    cursor: pointer;
+}
+
+#msg{
+    font-size: 38px;
+    color: #111827;
+    margin-top: 35px;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Live Bitcoin Price App</h1>
+
+<div class="fc">
+<form>
+    <input type="radio" name="currency" id="usd" onchange="show()">
+    <label for="usd">USD</label>
+
+    <input type="radio" name="currency" id="gbp" onchange="show()">
+    <label for="gbp">GBP</label>
+
+    <input type="radio" name="currency" id="eur" onchange="show()">
+    <label for="eur">EUR</label>
+
+    <input type="radio" name="currency" id="inr" onchange="show()">
+    <label for="inr">INR</label>
+</form>
+</div>
+
+<h2 id="msg"></h2>
+
+<script>
+function show()
+{
+    let curr = "";
+    let symbol = "";
+
+    if (usd.checked){ curr = "usd"; symbol = "$"; }
+    else if (gbp.checked){ curr = "gbp"; symbol = "£"; }
+    else if (eur.checked){ curr = "eur"; symbol = "€"; }
+    else { curr = "inr"; symbol = "₹"; }
+
+    let url = "https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=" + curr;
+
+    fetch(url)
+    .then(res => res.json())
+    .then(data => {
+        msg.innerHTML = symbol + " " + data.bitcoin[curr];
+    })
+    .catch(err => {
+        msg.innerHTML = "Unable to load price";
+    });
+}
+</script>
+
+</body>
+</html>
